@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Roof Safety Visualizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Kanit:wght@500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --dark-bg: #1e293b;
+            --panel-bg: #334155;
+            --accent: #fbbf24; /* Solar Gold */
+            --safe-green: #10b981;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f1f5f9;
+            padding: 40px 0;
+        }
+
+        /* Container Styling */
+        .visualizer-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Left Side: Controls */
+        .control-panel {
+            padding: 40px;
+            background: #fff;
+        }
+
+        .roof-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roof-btn:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+            transform: translateX(5px);
+        }
+
+        .roof-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+        }
+
+        .roof-btn.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--primary);
+        }
+
+        .roof-icon {
+            width: 45px;
+            height: 45px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #64748b;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .roof-btn.active .roof-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Right Side: Visual Display */
+        .display-panel {
+            background: var(--dark-bg);
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+            color: white;
+        }
+
+        /* SVG Styling */
+        .svg-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            max-height: 300px;
+            overflow: visible;
+        }
+
+        /* SVG Elements Animation */
+        .roof-path { fill: none; stroke: #94a3b8; stroke-width: 3; stroke-linecap: round; }
+        .rafter { stroke: #475569; stroke-width: 8; }
+        .solar-panel { fill: rgba(13, 110, 253, 0.2); stroke: var(--primary); stroke-width: 2; }
+        .mount-hardware { fill: var(--accent); stroke: none; }
+        
+        .pulse-point {
+            transform-origin: center;
+            animation: pulse 2s infinite;
+        }
+        .pulse-ring {
+            stroke: var(--safe-green);
+            stroke-width: 2;
+            fill: none;
+            opacity: 0;
+            transform-origin: center;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        @keyframes ripple {
+            0% { transform: scale(0.5); opacity: 1; stroke-width: 4; }
+            100% { transform: scale(2.5); opacity: 0; stroke-width: 0; }
+        }
+
+        /* Info Box Overlay */
+        .safety-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .tech-desc {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(15, 23, 42, 0.95);">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-solar-panel text-warning me-2"></i>LANNA SOLAR TECH</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#strategy">ทำไมต้องเรา</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#calculator">คำนวณจุดคุ้มทุน</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#packages">แพ็กเกจ</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-warning text-dark ms-2 fw-bold" href="cal.html">ประเมินหน้างานฟรี</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="text-center mb-5 mt-5">
+            <h2 class="fw-bold display-6">มาตรฐานวิศวกรรมการติดตั้ง</h2>
+            <p class="text-muted">เลือกประเภทหลังคาของคุณ เพื่อดูเทคนิคการติดตั้งที่ "ปลอดภัย ไร้รอยรั่ว"</p>
+        </div>
+
+        <div class="visualizer-container">
+            <div class="row g-0">
+                <div class="col-lg-4 border-end">
+                    <div class="control-panel">
+                        <h5 class="fw-bold mb-4 text-secondary">ประเภทหลังคา</h5>
+                        
+                        <div class="roof-btn active" onclick="updateVisualizer('metal')">
+                            <div class="roof-icon"><i class="fas fa-warehouse"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Metal Sheet</h6>
+                                <small class="text-muted">โรงงาน / บ้านโมเดิร์น</small>
+                            </div>
+                        </div>
+
+                        <div class="roof-btn" onclick="updateVisualizer('cpac')">
+                            <div class="roof-icon"><i class="fas fa-home"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">CPAC / ลอนคู่</h6>
+                                <small class="text-muted">บ้านจัดสรรทั่วไป</small>
+                            </div>
+                        </div>
+
+                        <div class="roof-btn" onclick="updateVisualizer('lanna')">
+                            <div class="roof-icon"><i class="fas fa-gopuram"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">กระเบื้องว่าว / ดินเผา</h6>
+                                <small class="text-muted">บ้านสไตล์ล้านนา</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <div class="d-flex align-items-center text-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <small class="fw-bold">คุมงานโดยวิศวกรและช่างมืออาชีพ</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="display-panel">
+                        <div>
+                            <div id="safetyBadge" class="safety-badge">
+                                <i class="fas fa-shield-alt me-2"></i> 100% No Leak Guarantee
+                            </div>
+                            <h3 id="roofTitle" class="fw-bold mb-1">ระบบ Klip-lok (ไร้รอยเจาะ)</h3>
+                        </div>
+
+                        <div class="svg-container" id="svgCanvas">
+                            </div>
+
+                        <div class="tech-desc">
+                            <div class="d-flex">
+                                <i class="fas fa-info-circle text-warning fs-4 me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold text-white">หลักการทำงาน:</h6>
+                                    <p id="roofDesc" class="mb-0 text-light small opacity-75">
+                                        ใช้ตัวล็อกอลูมิเนียมเกรดพิเศษ หนีบที่สันลอนหลังคาโดยตรง 
+                                        ทำให้ไม่ต้องเจาะสกรูทะลุแผ่นหลังคาเลยแม้แต่จุดเดียว ป้องกันปัญหาสนิมและน้ำรั่วได้ 100%
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for each roof type
+        const roofData = {
+            metal: {
+                title: "ระบบ Klip-lok (ไร้รอยเจาะ)",
+                desc: "เทคโนโลยีสำหรับหลังคา Metal Sheet โดยเฉพาะ เราใช้ตัวล็อกอลูมิเนียม (Klip-lok) หนีบที่สันลอนหลังคาโดยตรง 'ไม่ต้องเจาะสกรูทะลุหลังคา' ตัดปัญหาเรื่องน้ำรั่วและสนิมตลอดอายุการใช้งาน 25 ปี",
+                badge: "Zero Penetration Tech",
+                svg: `
+                    <svg viewBox="0 0 400 200">
+                        <line x1="0" y1="180" x2="400" y2="180" class="rafter" stroke-opacity="0.5"/>
+                        
+                        <path d="M0,150 L50,150 L70,100 L110,100 L130,150 L270,150 L290,100 L330,100 L350,150 L400,150" class="roof-path" fill="none" />
+                        
+                        <path d="M65,100 H115 V115 H65 Z" class="mount-hardware" />
+                        <path d="M285,100 H335 V115 H285 Z" class="mount-hardware" />
+                        
+                        <rect x="20" y="70" width="360" height="30" class="solar-panel" rx="5" />
+                        
+                        <circle cx="90" cy="100" r="5" fill="#10b981" class="pulse-point" />
+                        <circle cx="90" cy="100" r="10" class="pulse-ring" />
+                        
+                        <line x1="90" y1="100" x2="90" y2="85" stroke="#fbbf24" stroke-width="3" />
+                        <line x1="310" y1="100" x2="310" y2="85" stroke="#fbbf24" stroke-width="3" />
+                    </svg>
+                `
+            },
+            cpac: {
+                title: "ระบบ Smart Hook (ไม่เจาะกระเบื้อง)",
+                desc: "สำหรับหลังคา CPAC และลอนคู่ เราใช้ตะขอสแตนเลส (SUS304) สอดเข้าไปใต้แผ่นกระเบื้อง แล้วยึดกับโครงหลังคาโดยตรง ไม่มีการเจาะตัวกระเบื้องให้แตกเสียหาย พร้อมซีลยาง EPDM สองชั้น",
+                badge: "Tile Safe System",
+                svg: `
+                    <svg viewBox="0 0 400 200">
+                        <rect x="50" y="140" width="40" height="40" fill="#475569" />
+                        <rect x="200" y="110" width="40" height="40" fill="#475569" />
+                        
+                        <path d="M0,130 Q50,120 100,130 L100,160 Q50,150 0,160 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M90,100 Q140,90 190,100 L190,130 Q140,120 90,130 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M180,70 Q230,60 280,70 L280,100 Q230,90 180,100 Z" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+                        
+                        <path d="M220,110 V100 H240 V80" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" />
+                        
+                        <rect x="150" y="40" width="200" height="20" class="solar-panel" rx="2" />
+                        <line x1="240" y1="80" x2="240" y2="60" stroke="#fbbf24" stroke-width="3" />
+                        
+                        <circle cx="220" cy="110" r="4" fill="#10b981" class="pulse-point" />
+                        <circle cx="220" cy="110" r="10" class="pulse-ring" />
+                    </svg>
+                `
+            },
+            lanna: {
+                title: "ระบบ Lanna Hanger (งานละเอียด)",
+                desc: "งานปราบเซียนสำหรับกระเบื้องว่าว/ดินเผา เราใช้เทคนิคน็อตแขวน (Hanger Bolt) ยึดทะลุถึงจันทันไม้ เสริมด้วยแผ่นยางกันซึมคุณภาพสูง และใช้ทีมช่างที่มีประสบการณ์เดินบนหลังคาเก่าโดยเฉพาะ",
+                badge: "Expert Installation",
+                svg: `
+                    <svg viewBox="0 0 400 200">
+                        <rect x="180" y="100" width="40" height="100" fill="#8B4513" rx="2" />
+                        
+                        <rect x="100" y="130" width="80" height="10" fill="#78350f" transform="rotate(-15 140 135)" />
+                        <rect x="160" y="115" width="80" height="10" fill="#92400e" transform="rotate(-15 200 120)" />
+                        <rect x="220" y="100" width="80" height="10" fill="#78350f" transform="rotate(-15 260 105)" />
+                        
+                        <line x1="200" y1="100" x2="200" y2="50" stroke="#fbbf24" stroke-width="4" />
+                        
+                        <rect x="190" y="90" width="20" height="6" rx="2" fill="#10b981" />
+                        
+                        <rect x="100" y="20" width="200" height="20" class="solar-panel" rx="2" transform="rotate(-5 200 30)" />
+                        
+                        <circle cx="200" cy="93" r="4" fill="#10b981" class="pulse-point" />
+                        <circle cx="200" cy="93" r="12" class="pulse-ring" />
+                    </svg>
+                `
+            }
+        };
+
+        // Function to update the view
+        function updateVisualizer(type) {
+            // 1. Update Buttons
+            document.querySelectorAll('.roof-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // 2. Get Data
+            const data = roofData[type];
+
+            // 3. Update Text Content with Fade Effect
+            const titleEl = document.getElementById('roofTitle');
+            const descEl = document.getElementById('roofDesc');
+            const badgeEl = document.getElementById('safetyBadge');
+            const canvasEl = document.getElementById('svgCanvas');
+
+            // Simple fade out/in logic could be added here, currently direct switch
+            titleEl.textContent = data.title;
+            descEl.textContent = data.desc;
+            badgeEl.innerHTML = `<i class="fas fa-shield-alt me-2"></i> ${data.badge}`;
+            
+            // 4. Update SVG
+            canvasEl.innerHTML = data.svg;
+        }
+
+        // Initialize with Metal Sheet
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('svgCanvas').innerHTML = roofData.metal.svg;
+        });
+
+    </script>
+</body>
+</html>

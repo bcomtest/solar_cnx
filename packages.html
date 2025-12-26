@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แพ็กเกจและราคา | Lanna Solar Tech</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --dark: #0f172a;
+            --accent: #ffc107;
+            --success: #198754;
+            --bg-light: #f1f5f9;
+        }
+
+        body { font-family: 'Prompt', sans-serif; background-color: var(--bg-light); color: #333; }
+
+        /* Header */
+        .pricing-header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            border: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge-popular {
+            background: var(--primary);
+            color: white;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 20px;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        }
+
+        .price-tag {
+            color: var(--dark);
+            font-family: 'Sarabun', sans-serif;
+        }
+        
+        .price-tag .currency { font-size: 1.5rem; vertical-align: top; }
+        .price-tag .amount { font-size: 3.5rem; font-weight: 700; line-height: 1; }
+        .price-tag .period { font-size: 1rem; color: #6c757d; }
+
+        .spec-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e9ecef;
+            display: flex;
+            align-items: start;
+            font-size: 0.95rem;
+        }
+        
+        .spec-list li:last-child { border-bottom: none; }
+        .spec-list i { margin-top: 4px; margin-right: 10px; }
+
+        /* Comparison Table */
+        .comparison-section {
+            background: white;
+            padding: 80px 0;
+            margin-top: 50px;
+        }
+        
+        .table-custom th {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border: none;
+        }
+        
+        .table-custom td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .check-icon { color: var(--success); font-size: 1.2rem; }
+        .cross-icon { color: #dc3545; font-size: 1.2rem; }
+        
+        /* Warranty Badge */
+        .warranty-box {
+            background: #e8f5e9;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html"><i class="fas fa-solar-panel text-warning me-2"></i>LANNA SOLAR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="#">แพ็กเกจ & ราคา</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pricing-header mt-5">
+        <div class="container" data-aos="fade-up">
+            <h1 class="display-4 fw-bold">ราคาโปร่งใส ตรงไปตรงมา</h1>
+            <p class="lead text-white-50">อุปกรณ์ Tier 1 มาตรฐาน วสท. | รวมติดตั้งและขออนุญาตครบจบในที่เดียว</p>
+        </div>
+    </header>
+
+    <section class="container py-5" style="margin-top: -50px;">
+        <div class="row g-4 align-items-center">
+            
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="pricing-card p-4">
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold text-secondary">3 kW (Lite)</h4>
+                        <p class="text-muted">บ้านพักอาศัยขนาดเล็ก / ทาวน์โฮม</p>
+                        <div class="price-tag">
+                            <span class="currency">฿</span>
+                            <span class="amount">119,000</span>
+                        </div>
+                        <span class="badge bg-light text-dark border mt-2">ประหยัด ~1,800 บ./เดือน</span>
+                    </div>
+                    <ul class="list-unstyled spec-list">
+                        <li><i class="fas fa-solar-panel text-primary"></i> <span>แผง <strong>Jinko N-Type</strong> 580W+ (Tier 1) <br><small class="text-muted">จำนวน 6 แผง (รับประกัน 25 ปี)</small></span></li>
+                        <li><i class="fas fa-microchip text-primary"></i> <span>Inverter <strong>Huawei</strong> SUN2000-3KTL <br><small class="text-muted">1 Phase (รับประกัน 10 ปี)</small></span></li>
+                        <li><i class="fas fa-wifi text-primary"></i> <span>ดูผ่านมือถือ Huawei FusionSolar</span></li>
+                        <li><i class="fas fa-file-contract text-success"></i> <span>ฟรี! ดำเนินการขออนุญาต 3 หน่วยงาน</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill mt-3">ขอใบเสนอราคา</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="pricing-card popular p-4 pb-5">
+                    <div class="badge-popular"><i class="fas fa-star me-1"></i> BEST SELLER</div>
+                    <div class="text-center mb-4 mt-3">
+                        <h3 class="fw-bold text-primary">5 kW (Pro)</h3>
+                        <p class="text-muted">บ้านเดี่ยว 2 ชั้น / ครอบครัว 4-5 คน</p>
+                        <div class="price-tag text-primary">
+                            <span class="currency">฿</span>
+                            <span class="amount">169,000</span>
+                        </div>
+                        <span class="badge bg-warning text-dark border mt-2">ประหยัด ~3,200 บ./เดือน</span>
+                    </div>
+                    <ul class="list-unstyled spec-list">
+                        <li><i class="fas fa-solar-panel text-primary"></i> <span>แผง <strong>Jinko/JA N-Type</strong> 580W+ <br><small class="text-muted">จำนวน 10 แผง (ทนร้อน/แสงน้อยดีเยี่ยม)</small></span></li>
+                        <li><i class="fas fa-microchip text-primary"></i> <span>Inverter <strong>Huawei</strong> SUN2000-5KTL <br><small class="text-muted">1 Phase (AI กันไฟไหม้ AFCI Included)</small></span></li>
+                        <li><i class="fas fa-hard-hat text-success"></i> <span><strong>รับประกันงานติดตั้ง/หลังคา 3 ปี</strong></span></li>
+                        <li><i class="fas fa-broom text-success"></i> <span><strong>ฟรี! ล้างแผง 2 ครั้ง</strong> (ปีแรก)</span></li>
+                        <li><i class="fas fa-shield-alt text-success"></i> <span>ตู้ Combiner Box + Surge Protection เกรด A</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary w-100 rounded-pill btn-lg mt-3 shadow">เลือกแพ็กเกจนี้</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="pricing-card p-4">
+                    <div class="text-center mb-4">
+                        <h4 class="fw-bold text-secondary">10 kW (Elite)</h4>
+                        <p class="text-muted">บ้านหลังใหญ่ / โฮมออฟฟิศ / มีรถ EV</p>
+                        <div class="price-tag">
+                            <span class="currency">฿</span>
+                            <span class="amount">289,000</span>
+                        </div>
+                        <span class="badge bg-light text-dark border mt-2">ประหยัด ~6,000 บ./เดือน</span>
+                    </div>
+                    <ul class="list-unstyled spec-list">
+                        <li><i class="fas fa-solar-panel text-primary"></i> <span>แผง <strong>Jinko N-Type</strong> 580W+ (Tier 1) <br><small class="text-muted">จำนวน 18-20 แผง</small></span></li>
+                        <li><i class="fas fa-microchip text-primary"></i> <span>Inverter <strong>Huawei</strong> SUN2000-10KTL <br><small class="text-muted">3 Phase (รองรับ Battery Ready)</small></span></li>
+                        <li><i class="fas fa-car text-primary"></i> <span>รองรับการชาร์จรถ EV ได้เต็มประสิทธิภาพ</span></li>
+                        <li><i class="fas fa-tools text-success"></i> <span>ฟรี! ตรวจเช็คระบบรายปี 3 ปี</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill mt-3">ขอใบเสนอราคา</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5 justify-content-center" data-aos="fade-up">
+            <div class="col-lg-10">
+                <div class="bg-dark text-white p-4 rounded-3 d-flex flex-column flex-md-row align-items-center justify-content-between shadow">
+                    <div class="mb-3 mb-md-0">
+                        <h4 class="fw-bold text-warning"><i class="fas fa-crown me-2"></i>ต้องการความปลอดภัยสูงสุด? (Microinverter Solution)</h4>
+                        <p class="mb-0 text-white-50">อัปเกรดเป็นระบบ <strong>Enphase (USA)</strong> แยกการทำงานรายแผง ไม่มีไฟแรงดันสูงบนหลังคา เหมาะสำหรับบ้านไม้และบ้านที่มีเงาบัง</p>
+                    </div>
+                    <a href="https://line.me/ti/p/@yourid" class="btn btn-warning fw-bold px-4 py-2">สอบถามราคาพิเศษ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">ทำไมราคาของเราถึง "คุ้มค่า" กว่า?</h2>
+                <p class="text-muted">เปรียบเทียบมาตรฐานงานติดตั้ง (Engineering Standards)</p>
+            </div>
+            
+            <div class="table-responsive" data-aos="zoom-in">
+                <table class="table table-hover table-custom shadow-sm">
+                    <thead>
+                        <tr>
+                            <th style="width: 40%;">รายการ (Specification)</th>
+                            <th style="width: 30%; background: var(--primary);">Lanna Solar Tech</th>
+                            <th style="width: 30%; background: #6c757d;">ช่างทั่วไป / ราคาถูก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>เทคโนโลยีแผงโซลาร์</strong></td>
+                            <td class="text-primary fw-bold">N-Type TOPCon (ปี 2025)</td>
+                            <td class="text-muted">P-Type / PERC (รุ่นเก่าโละสต็อก)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>สายไฟ DC (Solar Cable)</strong></td>
+                            <td class="text-primary fw-bold">Link / Phelps Dodge (เบอร์ 4-6 sq.mm)</td>
+                            <td class="text-muted">สายจีน / ไม่ระบุยี่ห้อ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ท่อร้อยสายไฟ (Conduit)</strong></td>
+                            <td><i class="fas fa-check-circle text-success"></i> ท่อ UPVC สีขาว/เหลือง หรือทำสีตามตัวบ้าน</td>
+                            <td><i class="fas fa-times-circle text-danger"></i> เดินลอย / ท่อเกษตร</td>
+                        </tr>
+                        <tr>
+                            <td><strong>การยึดหลังคา Metal Sheet</strong></td>
+                            <td><i class="fas fa-check-circle text-success"></i> <strong>Klip-lok</strong> (ไม่เจาะหลังคา)</td>
+                            <td><i class="fas fa-times-circle text-danger"></i> เจาะสกรูยึดราง (เสี่ยงรั่ว)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ทางเดินบนหลังคา (Walkway)</strong></td>
+                            <td><i class="fas fa-check-circle text-success"></i> <strong>มีให้</strong> (ป้องกันกระเบื้องแตกเวลาเซอร์วิส)</td>
+                            <td><i class="fas fa-times-circle text-danger"></i> ไม่มี (เหยียบกระเบื้องโดยตรง)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>รับประกันหลังคารั่วซึม</strong></td>
+                            <td class="text-success fw-bold">3 ปี (โดยทีมช่างก่อสร้างอาชีพ)</td>
+                            <td class="text-muted">ไม่มี / 6 เดือน</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ดำเนินการขออนุญาต (PEA/เขต/กกพ.)</strong></td>
+                            <td><i class="fas fa-check-circle text-success"></i> <strong>รวมในแพ็กเกจ</strong> (ทำให้จนจบ)</td>
+                            <td><i class="fas fa-times-circle text-danger"></i> คิดเงินเพิ่ม / ให้ลูกค้าทำเอง</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-5 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="warranty-box">
+                        <h5 class="fw-bold text-success mb-3"><i class="fas fa-shield-alt me-2"></i> เงื่อนไขการรับประกัน (Warranty Terms)</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <strong><i class="fas fa-solar-panel me-2"></i>แผงโซลาร์:</strong>
+                                <ul class="small text-muted mb-0">
+                                    <li>รับประกันตัวสินค้า 12-15 ปี</li>
+                                    <li>รับประกันประสิทธิภาพการผลิตไฟ 30 ปี</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <strong><i class="fas fa-microchip me-2"></i>อินเวอร์เตอร์ (Huawei):</strong>
+                                <ul class="small text-muted mb-0">
+                                    <li>รับประกันศูนย์ไทย 10 ปี (เคลมเปลี่ยนเครื่อง)</li>
+                                </ul>
+                            </div>
+                            <div class="col-12 mt-2 pt-2 border-top border-success">
+                                <strong><i class="fas fa-tools me-2"></i>งานติดตั้ง (Installation):</strong>
+                                <span class="small text-muted">รับประกันงานระบบไฟฟ้าและงานหลังคารั่วซึม 3 ปีเต็ม (On-site Service ภายใน 24 ชม.)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Lanna Solar Tech.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

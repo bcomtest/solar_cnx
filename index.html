@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanna Solar Tech | โซลาร์เซลล์เชียงใหม่ มาตรฐานวิศวกรรม</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --accent-color: #ffc107;
+            --dark-bg: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Kanit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Strategy Section */
+        .strategy-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.4);
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .calc-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .calc-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            box-shadow: none;
+            border-color: var(--accent-color);
+        }
+
+        .result-box {
+            background: linear-gradient(45deg, #1e293b, #334155);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        /* Floating Contact Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #00B900; /* Line Color */
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(15, 23, 42, 0.95);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-solar-panel text-warning me-2"></i>LANNA SOLAR TECH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">ทำไมต้องเรา</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#calculator">คำนวณจุดคุ้มทุน</a></li>
+                    <li class="nav-item"><a class="nav-link" href="packages.html">แพ็กเกจ</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-warning text-dark ms-2 fw-bold" href="cal.html">ประเมินหน้างานฟรี</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="hero-section">
+        <div class="container text-center" data-aos="fade-up">
+            <div class="hero-content">
+                <h2 class="text-warning mb-3">Digital EPC & Premium Service</h2>
+                <h1>เปลี่ยนหลังคาบ้านเชียงใหม่<br>ให้เป็นโรงไฟฟ้าส่วนตัว</h1>
+                <p class="lead mb-5">เทคโนโลยี N-Type ปี 2025 | ดูแลโดยทีมวิศวกรและช่างก่อสร้างมืออาชีพ | แก้ปัญหาฝุ่น PM 2.5</p>
+                <a href="#calculator" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">
+                    <i class="fas fa-calculator me-2"></i> คำนวณค่าไฟที่ลดได้ทันที
+                </a>
+            </div>
+        </div>
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0;">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: relative; display: block; width: calc(158% + 1.3px); height: 100px;">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" style="fill: #f8f9fa;"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="strategy" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary fw-bold">OUR STRATEGY</h6>
+                <h2 class="fw-bold">มาตรฐานใหม่ของโซลาร์เซลล์เมืองเหนือ</h2>
+                <p class="text-muted">ผสานความแม่นยำทางเทคโนโลยี (Tech) เข้ากับความชำนาญงานก่อสร้าง (Construction)</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="strategy-icon mx-auto bg-primary">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Digital Precision</h4>
+                        <p class="text-muted small">เราใช้ Software คำนวณค่าแสงแดดจริงของเชียงใหม่ (ไม่มั่วตัวเลข) และระบบขออนุญาตออนไลน์ 100% ให้คุณติดตามสถานะได้ผ่านมือถือ</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="strategy-icon mx-auto bg-success">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h4>Roof Integrity Guarantee</h4>
+                        <p class="text-muted small">รับประกัน "หลังคาไม่รั่ว" แยกต่างหาก 3 ปี ด้วยทีมช่างก่อสร้างมืออาชีพ ไม่ใช่แค่ช่างไฟ เราซ่อมหลังคาให้ก่อนติดตั้ง</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card p-4 h-100 text-center">
+                        <div class="strategy-icon mx-auto bg-warning text-dark">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h4>PM 2.5 Fighter</h4>
+                        <p class="text-muted small">เลือกใช้แผง N-Type ที่ผลิตไฟได้ดีแม้แสงน้อย และแพ็กเกจบริการล้างแผงหลังฤดูฝุ่น เพื่อให้ระบบของคุณกลับมาแรง 100%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h2 class="fw-bold mb-4">คำนวณความคุ้มค่า<br><span class="text-warning">ด้วยตัวเลขจริง</span></h2>
+                    <p>กรอกค่าไฟของคุณ เพื่อดูว่าระบบไหนเหมาะกับคุณที่สุด และคืนทุนกี่ปี</p>
+                    
+                    <form id="solarForm" class="mt-4">
+                        <div class="mb-3">
+                            <label class="form-label">ค่าไฟเฉลี่ยต่อเดือน (บาท)</label>
+                            <input type="number" id="monthlyBill" class="form-control calc-input" placeholder="เช่น 4500" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ช่วงเวลาใช้ไฟ</label>
+                            <select id="usageTime" class="form-select calc-input">
+                                <option value="day">กลางวันเป็นหลัก (Work form Home/Office)</option>
+                                <option value="night">กลางคืนเป็นหลัก (กลับบ้านเย็น)</option>
+                                <option value="mix">ทั้งวันทั้งคืน</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold mt-3">
+                            <i class="fas fa-calculator me-2"></i> คำนวณผลลัพธ์
+                        </button>
+                    </form>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="result-box d-none" id="resultPanel">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-muted mb-3">ระบบที่แนะนำ</h5>
+                                <h2 class="fw-bold text-warning display-4" id="recommendSize">5 kW</h2>
+                                <p class="mb-0">ราคาเริ่มต้น: <span id="recommendPrice">169,000</span> บาท</p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <h5 class="text-muted mb-3">คืนทุนภายใน</h5>
+                                <h2 class="fw-bold text-success display-4"><span id="roiYears">4.5</span> <span class="fs-4">ปี</span></h2>
+                                <p class="mb-0">ประหยัดได้: <span id="monthlySave" class="text-warning">3,200</span> บาท/เดือน</p>
+                            </div>
+                        </div>
+                        <hr class="bg-light my-4">
+                        <canvas id="roiChart" height="150"></canvas>
+                        <div class="mt-3 text-center">
+                             <small class="text-muted">*คำนวณจากค่าแสงเฉลี่ยเชียงใหม่ (4.2 ชม.) และแผง N-Type</small>
+                        </div>
+                        <button class="btn btn-outline-light w-100 mt-3" onclick="alert('ระบบจะส่งข้อมูลไปยัง Line Official เพื่อประเมินหน้างานจริง')">
+                            ขอใบเสนอราคาฉบับเต็ม
+                        </button>
+                    </div>
+                    <div id="calcPlaceholder" class="text-center py-5">
+                         <i class="fas fa-chart-line fa-5x text-secondary mb-3"></i>
+                         <h4 class="text-secondary">กรอกข้อมูลเพื่อดูผลวิเคราะห์กราฟ</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="zoom-in">
+                <h2>แพ็กเกจยอดนิยม</h2>
+                <p>อุปกรณ์ Tier 1 มาตรฐาน วสท. พร้อมดูแลเอกสาร PEA ครบจบ</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6" data-aos="flip-left">
+                    <div class="card h-100 border-0 shadow-lg text-center p-3">
+                        <div class="card-header bg-white border-0 pt-4">
+                            <h4 class="fw-bold text-secondary">3 kW (S)</h4>
+                            <p class="text-muted">สำหรับค่าไฟ 2,500 - 4,000 บ.</p>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="display-5 fw-bold mb-4">99,xxx <span class="fs-6 text-muted">บาท</span></h2>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>แผง Jinko/JA N-Type (Tier 1)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Inverter Huawei (รับประกัน 10 ปี)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>ฟรี ขออนุญาต PEA/เขต/กกพ.</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>รับประกันหลังคา 2 ปี</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-4">
+                            <a href="#" class="btn btn-outline-primary w-100 rounded-pill">เลือกแพ็กเกจนี้</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="flip-up">
+                    <div class="card h-100 border-0 shadow-lg text-center p-3 border-top border-warning border-5 position-relative overflow-hidden">
+                        <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 small fw-bold">Best Seller</div>
+                        <div class="card-header bg-white border-0 pt-4">
+                            <h4 class="fw-bold text-primary">5 kW (M)</h4>
+                            <p class="text-muted">สำหรับค่าไฟ 4,500 - 7,000 บ.</p>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="display-5 fw-bold mb-4">169,xxx <span class="fs-6 text-muted">บาท</span></h2>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>แผง Jinko/JA N-Type (Tier 1)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Inverter Huawei + Dongle WiFi</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i><b>แถมฟรี!</b> ล้างแผง 2 ครั้งปีแรก</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>รับประกันหลังคา 3 ปี</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-4">
+                            <a href="#" class="btn btn-primary w-100 rounded-pill shadow">เลือกแพ็กเกจนี้</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="flip-right">
+                    <div class="card h-100 border-0 shadow-lg text-center p-3">
+                        <div class="card-header bg-white border-0 pt-4">
+                            <h4 class="fw-bold text-secondary">Micro Inverter</h4>
+                            <p class="text-muted">สำหรับบ้านหรู / มีเงาบัง</p>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="display-5 fw-bold mb-4">Call <span class="fs-6 text-muted">for price</span></h2>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Enphase IQ8 (USA Standard)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>ปลอดภัยสูงสุด ไม่มีไฟ DC แรงดันสูง</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>ผลิตไฟแยกแผง (เงาบังไม่กระทบ)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>รับประกันระบบ 25 ปี</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-0 pb-4">
+                            <a href="#" class="btn btn-outline-dark w-100 rounded-pill">ปรึกษาวิศวกร</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Lanna Solar Tech. Built for Chiang Mai.</p>
+            <small class="text-muted">ดำเนินงานโดย ทีมวิศวกรและผู้เชี่ยวชาญด้านก่อสร้าง</small>
+        </div>
+    </footer>
+
+    <a href="#" class="floating-btn">
+        <i class="fab fa-line"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Init Animation
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Calculator Logic
+        const form = document.getElementById('solarForm');
+        let roiChart = null;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get Values
+            const bill = parseFloat(document.getElementById('monthlyBill').value);
+            const usage = document.getElementById('usageTime').value;
+
+            // Simple Logic for Demo
+            // Chiang Mai Avg Peak Sun = 4.2 hrs (Conservative)
+            // Rate = 5 THB (Approx)
+            const rate = 5;
+            const units = bill / rate;
+            
+            let recommendedKw = 3;
+            let price = 119000;
+            
+            if (bill > 4000 && bill <= 7000) {
+                recommendedKw = 5;
+                price = 169000;
+            } else if (bill > 7000) {
+                recommendedKw = 10;
+                price = 289000;
+            }
+
+            // Calculate Savings (Assume 80% efficiency for Chiang Mai Heat/Dust)
+            const dailyProduction = recommendedKw * 4.2 * 0.8; 
+            let monthlySaving = dailyProduction * 30 * rate;
+
+            // Adjust based on usage behavior
+            if (usage === 'night') {
+                monthlySaving = monthlySaving * 0.4; // Save less if not home
+            } else if (usage === 'mix') {
+                monthlySaving = monthlySaving * 0.7;
+            }
+
+            const roiMonths = price / monthlySaving;
+            const roiYears = (roiMonths / 12).toFixed(1);
+
+            // Update UI
+            document.getElementById('calcPlaceholder').classList.add('d-none');
+            document.getElementById('resultPanel').classList.remove('d-none');
+            
+            document.getElementById('recommendSize').innerText = recommendedKw + " kW";
+            document.getElementById('recommendPrice').innerText = price.toLocaleString();
+            document.getElementById('roiYears').innerText = roiYears;
+            document.getElementById('monthlySave').innerText = Math.round(monthlySaving).toLocaleString();
+
+            // Render Chart
+            renderChart(price, monthlySaving);
+        });
+
+        function renderChart(initialCost, monthlySaving) {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            
+            // Calculate 10 years data
+            const years = Array.from({length: 10}, (_, i) => i + 1);
+            const cumulativeSavings = years.map(y => (monthlySaving * 12 * y));
+            const costLine = years.map(() => initialCost);
+
+            if (roiChart) roiChart.destroy();
+
+            roiChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years.map(y => 'ปีที่ ' + y),
+                    datasets: [{
+                        label: 'เงินที่ประหยัดได้สะสม',
+                        data: cumulativeSavings,
+                        borderColor: '#198754',
+                        backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'ต้นทุนติดตั้ง',
+                        data: costLine,
+                        borderColor: '#dc3545',
+                        borderDash: [5, 5],
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) { return '฿' + value.toLocaleString(); }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
